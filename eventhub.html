@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>EventHub India - Smart Event Management & Ticket Booking</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #1e2a3a;
+            background: linear-gradient(135deg, #f8fafc 0%, #eef2f6 100%);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Navbar Premium */
+        .navbar {
+            background: linear-gradient(135deg, #0b2b44 0%, #1a4a6f 100%);
+            color: white;
+            padding: 0.9rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            backdrop-filter: blur(2px);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.7rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: -0.3px;
+        }
+        .logo i {
+            font-size: 1.9rem;
+            color: #ffdd88;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a, .nav-links button {
+            color: white;
+            background: none;
+            border: none;
+            font-size: 0.95rem;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            transition: all 0.25s;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links a:hover, .nav-links button:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        .btn-nav {
+            background: rgba(255,255,255,0.15) !important;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(0,0,0,0.2);
+            padding: 0.2rem 0.8rem 0.2rem 1.2rem;
+            border-radius: 60px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(120deg, #0f2f4f 0%, #1c5a7a 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::after {
+            content: "🎟️ 🎤 🎭 🎨 🎪";
+            font-size: 130px;
+            opacity: 0.07;
+            position: absolute;
+            bottom: -20px;
+            right: 0px;
+            pointer-events: none;
+            letter-spacing: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #ffe6b3);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .btn-primary {
+            background: #ffb347;
+            color: #1e3c72;
+            padding: 0.9rem 2rem;
+            border: none;
+            border-radius: 60px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+        }
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            background: #ffa01e;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.25);
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #1e3c72;
+            color: #1e3c72;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* Cards & Grid */
+        .events-section {
+            padding: 60px 0;
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 2rem;
+        }
+
+        .event-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            cursor: pointer;
+        }
+        .event-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 40px rgba(0,0,0,0.15);
+        }
+
+        .event-image {
+            height: 210px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .event-category {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(6px);
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .event-content {
+            padding: 1.4rem;
+        }
+        .event-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            color: #0f2b3d;
+        }
+        .event-price {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: #e67e22;
+            margin: 0.5rem 0;
+        }
+        .btn-book {
+            background: linear-gradient(95deg, #ff8c42, #ff6b2c);
+            color: white;
+            padding: 0.5rem 1.3rem;
+            border: none;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        /* Modals enhanced with role selector */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(8px);
+            z-index: 1100;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.25s ease;
+        }
+        .modal-content {
+            background: white;
+            border-radius: 40px;
+            max-width: 520px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 30px 50px rgba(0,0,0,0.4);
+            animation: slideUp 0.3s;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        .modal-header {
+            padding: 1.4rem 1.8rem;
+            background: linear-gradient(115deg, #0f2f4f, #1e567d);
+            color: white;
+            border-radius: 40px 40px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .close-modal {
+            font-size: 2rem;
+            cursor: pointer;
+            line-height: 1;
+        }
+        .modal-body {
+            padding: 2rem 1.8rem;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: block;
+            color: #2c3e50;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 24px;
+            font-family: inherit;
+            transition: 0.2s;
+        }
+        .form-group input:focus, .form-group select:focus {
+            border-color: #ff8c42;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255,140,66,0.2);
+        }
+        .btn-submit {
+            width: 100%;
+            background: linear-gradient(95deg, #ff8c42, #ff6b2c);
+            color: white;
+            padding: 0.9rem;
+            border-radius: 50px;
+            font-weight: 800;
+            border: none;
+            cursor: pointer;
+            margin-top: 0.5rem;
+        }
+        .auth-switch {
+            text-align: center;
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid #edf2f7;
+        }
+        .role-badge-login {
+            display: flex;
+            gap: 1rem;
+            margin: 0.8rem 0 0.5rem;
+        }
+        .role-option {
+            flex: 1;
+            text-align: center;
+            padding: 0.7rem;
+            border-radius: 60px;
+            background: #f1f5f9;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+        .role-option.selected {
+            background: #ffedd5;
+            border-color: #ff8c42;
+            color: #c2410c;
+        }
+        .role-option i {
+            margin-right: 8px;
+        }
+
+        /* Organizer specific styles */
+        .create-event-btn {
+            background: #ffb347;
+            color: #1e3c72;
+            padding: 0.7rem 1.8rem;
+            border-radius: 40px;
+            font-weight: 800;
+            border: none;
+            margin-bottom: 2rem;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+        .stats-bar {
+            background: white;
+            padding: 1.2rem;
+            border-radius: 48px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #ff8c42;
+        }
+        .ticket-card {
+            background: linear-gradient(115deg, #1a4a6f, #0f3550);
+            border-radius: 28px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+        .toast {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #1f2937;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 60px;
+            z-index: 2000;
+            font-weight: 500;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        @media (max-width: 680px) {
+            .hero h1 { font-size: 2rem; }
+            .navbar .container { flex-direction: column; gap: 12px; }
+        }
+    </style>
+</head>
+<body>
+<div id="app">
+    <div id="navbar"></div>
+    <main id="main-content"></main>
+    <footer class="footer" style="background: #0a2a38; color: #ccc; padding: 2rem 0; margin-top: 3rem;">
+        <div class="container" style="text-align: center;">&copy; 2025 EventHub India — Where Experiences Begin</div>
+    </footer>
+</div>
+
+<script>
+    // ==================== Helper Functions ====================
+    function formatINR(amount) {
+        return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', minimumFractionDigits: 0 }).format(amount);
+    }
+    function showToast(msg, isError = false) {
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.style.background = isError ? '#dc3545' : '#2c7a4d';
+        toast.innerHTML = `<i class="fas ${isError ? 'fa-exclamation-triangle' : 'fa-check-circle'}"></i> ${msg}`;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 3000);
+    }
+    function getImagePlaceholder(title, category) {
+        const fallbacks = {
+            Concert: 'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=500&h=240&fit=crop',
+            Workshop: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?w=500&h=240&fit=crop',
+            Conference: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=500&h=240&fit=crop',
+            Festival: 'https://images.unsplash.com/photo-1531058020387-3be344556be6?w=500&h=240&fit=crop'
+        };
+        if (category === 'Concert') return fallbacks.Concert;
+        if (category === 'Workshop') return fallbacks.Workshop;
+        if (category === 'Conference') return fallbacks.Conference;
+        return fallbacks.Festival || 'https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=500&h=240&fit=crop';
+    }
+
+    // ========== GLOBAL DATA ==========
+    let events = [], users = [], bookings = [], wishlists = [], reviews = [];
+    let currentUser = null;
+
+    function saveEvents() { localStorage.setItem('events', JSON.stringify(events)); }
+    function saveUsers() { localStorage.setItem('users', JSON.stringify(users)); }
+    function saveBookings() { localStorage.setItem('bookings', JSON.stringify(bookings)); }
+    function saveCurrentUser() { currentUser ? localStorage.setItem('currentUser', JSON.stringify(currentUser)) : localStorage.removeItem('currentUser'); }
+
+    function initializeData() {
+        const storedEvents = localStorage.getItem('events');
+        if (storedEvents) {
+            events = JSON.parse(storedEvents);
+        } else {
+            events = [
+                { id: 101, name: "🎸 Rishabh's Indie Fest", description: "Epic indie music night", startDate: "2025-04-12", venue: "Nehru Park, Delhi", totalTickets: 800, availableTickets: 540, price: 1299, category: "Concert", status: "PUBLISHED", rating: 4.7, imageUrl: getImagePlaceholder("Indie Fest","Concert") },
+                { id: 102, name: "💡 AI & Future Summit", description: "Tech leaders & innovators", startDate: "2025-05-20", venue: "Bangalore Intl Centre", totalTickets: 1200, availableTickets: 980, price: 2499, category: "Conference", status: "PUBLISHED", rating: 4.9, imageUrl: getImagePlaceholder("AI Summit","Conference") },
+                { id: 103, name: "🎨 Mandala Art Workshop", description: "Healing through art", startDate: "2025-03-28", venue: "Studio Canvas, Mumbai", totalTickets: 60, availableTickets: 32, price: 799, category: "Workshop", status: "PUBLISHED", rating: 4.8, imageUrl: getImagePlaceholder("Art Workshop","Workshop") }
+            ];
+            saveEvents();
+        }
+        const storedUsers = localStorage.getItem('users');
+        if (storedUsers) {
+            users = JSON.parse(storedUsers);
+        } else {
+            users = [
+                { id: 1, firstName: "Raj", lastName: "Verma", email: "raj@eventhub.com", password: "123", role: "ATTENDEE" },
+                { id: 2, firstName: "Neha", lastName: "Organizer", email: "organizer@eventhub.com", password: "123", role: "ORGANIZER" }
+            ];
+            saveUsers();
+        }
+        bookings = localStorage.getItem('bookings') ? JSON.parse(localStorage.getItem('bookings')) : [];
+        const storedUser = localStorage.getItem('currentUser');
+        if (storedUser) currentUser = JSON.parse(storedUser);
+    }
+
+    // ========== AUTH MODALS with ROLE selection (Login asks Organizer/Attendee) ==========
+    function openLoginModal() {
+        const modalDiv = document.createElement('div');
+        modalDiv.className = 'modal active';
+        modalDiv.id = 'authModal';
+        let selectedRole = "ATTENDEE"; // default
+        modalDiv.innerHTML = `
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-sign-in-alt"></i> Welcome to EventHub</h3>
+                    <span class="close-modal" onclick="window.closeModal()">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label><i class="fas fa-envelope"></i> Email</label>
+                            <input type="email" id="loginEmail" placeholder="your@email.com" required autocomplete="email">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-lock"></i> Password</label>
+                            <input type="password" id="loginPassword" placeholder="••••••" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-user-tag"></i> I am logging in as:</label>
+                            <div class="role-badge-login">
+                                <div class="role-option attendee-role" data-role="ATTENDEE"><i class="fas fa-ticket-alt"></i> Attendee</div>
+                                <div class="role-option organizer-role" data-role="ORGANIZER"><i class="fas fa-chalkboard-user"></i> Organizer</div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-submit"><i class="fas fa-arrow-right-to-bracket"></i> Login</button>
+                    </form>
+                    <div class="auth-switch">
+                        New here? <a onclick="window.switchToRegister()">Create free account</a>
+                    </div>
+                    <div style="font-size:0.7rem; text-align:center; margin-top:12px;">Demo: raj@eventhub.com / 123 (Attendee) &nbsp;|&nbsp; organizer@eventhub.com / 123 (Organizer)</div>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(modalDiv);
+        const attendeeDiv = modalDiv.querySelector('.attendee-role');
+        const organizerDiv = modalDiv.querySelector('.organizer-role');
+        const updateSelection = (role) => {
+            selectedRole = role;
+            attendeeDiv.classList.toggle('selected', role === 'ATTENDEE');
+            organizerDiv.classList.toggle('selected', role === 'ORGANIZER');
+        };
+        attendeeDiv.addEventListener('click', () => updateSelection('ATTENDEE'));
+        organizerDiv.addEventListener('click', () => updateSelection('ORGANIZER'));
+        updateSelection('ATTENDEE');
+        
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const pwd = document.getElementById('loginPassword').value;
+            const user = users.find(u => u.email === email && u.password === pwd);
+            if (!user) {
+                showToast('❌ Invalid credentials', true);
+                return;
+            }
+            // Role check: if user role doesn't match selected role, warn
+            if (user.role !== selectedRole) {
+                showToast(`⚠️ This account is registered as ${user.role === 'ATTENDEE' ? 'Attendee' : 'Organizer'}. Please select correct role.`, true);
+                return;
+            }
+            currentUser = user;
+            saveCurrentUser();
+            window.closeModal();
+            renderNavbar();
+            showToast(`✨ Welcome ${user.firstName}!`);
+            window.navigateTo('home');
+        });
+    }
+
+    function openRegisterModal() {
+        const modalDiv = document.createElement('div');
+        modalDiv.className = 'modal active';
+        modalDiv.innerHTML = `
+            <div class="modal-content">
+                <div class="modal-header"><h3><i class="fas fa-user-plus"></i> Create Account</h3><span class="close-modal" onclick="window.closeModal()">&times;</span></div>
+                <div class="modal-body">
+                    <form id="registerForm">
+                        <div class="form-group"><label>First Name</label><input id="regFname" required></div>
+                        <div class="form-group"><label>Last Name</label><input id="regLname" required></div>
+                        <div class="form-group"><label>Email</label><input type="email" id="regEmail" required></div>
+                        <div class="form-group"><label>Password (min 4 chars)</label><input type="password" id="regPassword" required></div>
+                        <div class="form-group"><label>I am a:</label><select id="regRole"><option value="ATTENDEE">🎟️ Event Attendee</option><option value="ORGANIZER">📅 Event Organizer</option></select></div>
+                        <button type="submit" class="btn-submit">Sign Up</button>
+                    </form>
+                    <div class="auth-switch">Already have account? <a onclick="window.switchToLogin()">Login here</a></div>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(modalDiv);
+        document.getElementById('registerForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const fname = document.getElementById('regFname').value.trim();
+            const lname = document.getElementById('regLname').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const pwd = document.getElementById('regPassword').value;
+            const role = document.getElementById('regRole').value;
+            if (!fname || !lname || !email || pwd.length < 4) {
+                showToast('Please fill all fields, password min 4 chars', true);
+                return;
+            }
+            if (users.find(u => u.email === email)) {
+                showToast('Email already exists', true);
+                return;
+            }
+            const newUser = { id: Date.now(), firstName: fname, lastName: lname, email, password: pwd, role };
+            users.push(newUser);
+            saveUsers();
+            showToast('✅ Registration success! Please login');
+            window.closeModal();
+            openLoginModal();
+        });
+    }
+
+    function switchToLogin() { window.closeModal(); openLoginModal(); }
+    function switchToRegister() { window.closeModal(); openRegisterModal(); }
+
+    // ========== ORGANIZER: CREATE EVENT ==========
+    function showCreateEventModal() {
+        if (!currentUser || currentUser.role !== 'ORGANIZER') {
+            showToast('Only organizers can create events', true);
+            return;
+        }
+        const modal = document.createElement('div');
+        modal.className = 'modal active';
+        modal.innerHTML = `
+            <div class="modal-content">
+                <div class="modal-header"><h3><i class="fas fa-plus-circle"></i> Create New Event</h3><span class="close-modal" onclick="window.closeModal()">&times;</span></div>
+                <div class="modal-body">
+                    <form id="createEventForm">
+                        <div class="form-group"><label>Event Name *</label><input id="eventName" placeholder="e.g., Tech Fest 2025" required></div>
+                        <div class="form-group"><label>Description</label><textarea id="eventDesc" rows="2" placeholder="Amazing experience..."></textarea></div>
+                        <div class="form-group"><label>Date (YYYY-MM-DD)</label><input type="date" id="eventDate" required></div>
+                        <div class="form-group"><label>Venue</label><input id="eventVenue" placeholder="City, Hall" required></div>
+                        <div class="form-group"><label>Total Tickets</label><input type="number" id="totalTickets" value="100" min="1" required></div>
+                        <div class="form-group"><label>Price per Ticket (₹)</label><input type="number" id="eventPrice" value="999" min="0" required></div>
+                        <div class="form-group"><label>Category</label><select id="eventCategory"><option>Concert</option><option>Workshop</option><option>Conference</option><option>Festival</option></select></div>
+                        <button type="submit" class="btn-submit">🚀 Publish Event</button>
+                    </form>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(modal);
+        document.getElementById('createEventForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('eventName').value;
+            const desc = document.getElementById('eventDesc').value || "Exciting new experience!";
+            const date = document.getElementById('eventDate').value;
+            const venue = document.getElementById('eventVenue').value;
+            const total = parseInt(document.getElementById('totalTickets').value);
+            const price = parseInt(document.getElementById('eventPrice').value);
+            const category = document.getElementById('eventCategory').value;
+            if (!name || !date || !venue || total <= 0) { showToast('Invalid fields', true); return; }
+            const newId = Date.now();
+            const newEvent = {
+                id: newId, name, description: desc, startDate: date, venue, totalTickets: total, availableTickets: total,
+                price, category, status: "PUBLISHED", rating: 0, imageUrl: getImagePlaceholder(name, category)
+            };
+            events.push(newEvent);
+            saveEvents();
+            showToast(`✨ "${name}" created successfully!`);
+            window.closeModal();
+            if (currentUser.role === 'ORGANIZER') renderOrganizerDashboard();
+            else window.navigateTo('events');
+        });
+    }
+
+    // ========== ORGANIZER DASHBOARD (with create event button & customer list) ==========
+    function renderOrganizerDashboard() {
+        if (!currentUser || currentUser.role !== 'ORGANIZER') return window.navigateTo('home');
+        const allEvents = events.filter(e => e.status === 'PUBLISHED');
+        const bookingDetails = [];
+        bookings.forEach(booking => {
+            const ev = events.find(e => e.id === booking.eventId);
+            const cust = users.find(u => u.id === booking.userId);
+            if (ev && cust) bookingDetails.push({ ...booking, eventName: ev.name, eventDate: ev.startDate, customerName: `${cust.firstName} ${cust.lastName}`, customerEmail: cust.email });
+        });
+        document.getElementById('main-content').innerHTML = `
+            <div class="container" style="padding: 40px 20px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap:wrap; margin-bottom: 1.5rem;">
+                    <h1><i class="fas fa-chalkboard-user"></i> Organizer Hub</h1>
+                    <button class="create-event-btn" onclick="window.showCreateEventModal()"><i class="fas fa-plus-circle"></i> + Create Event</button>
+                </div>
+                <div class="stats-bar">
+                    <div class="stat-item"><div class="stat-number">${allEvents.length}</div><div>Total Events</div></div>
+                    <div class="stat-item"><div class="stat-number">${bookings.length}</div><div>Total Bookings</div></div>
+                    <div class="stat-item"><div class="stat-number">${bookings.reduce((s,b)=>s+b.quantity,0)}</div><div>Tickets Sold</div></div>
+                </div>
+                <h2><i class="fas fa-users-viewfinder"></i> Customers & Bookings</h2>
+                ${bookingDetails.length === 0 ? '<div class="empty-state" style="background:white; border-radius:28px; padding:2rem;">No customers yet. 🎟️</div>' :
+            `<div class="customer-list" style="background:white; border-radius:28px; overflow:hidden;">
+                ${bookingDetails.map(b => `<div style="display:flex; justify-content:space-between; flex-wrap:wrap; padding:1rem 1.5rem; border-bottom:1px solid #eef2f6;">
+                    <div><strong><i class="fas fa-user"></i> ${b.customerName}</strong><br><small>${b.customerEmail}</small></div>
+                    <div><span class="booking-badge" style="background:#ffedd5; padding:4px 12px; border-radius:30px;">${b.quantity} tickets | ${formatINR(b.totalPrice)}</span></div>
+                    <div><i class="fas fa-calendar"></i> ${b.eventName}<br><small>${b.eventDate}</small></div>
+                </div>`).join('')}
+            </div>`}
+                <h2 style="margin-top: 3rem;">📅 Your Events</h2>
+                <div class="events-grid" style="margin-top:1rem;">
+                    ${allEvents.map(ev => {
+                        const sold = bookings.filter(b => b.eventId === ev.id).reduce((sum,b)=>sum+b.quantity,0);
+                        return `<div class="event-card" style="cursor:default;">
+                            <div class="event-image" style="background-image:url('${ev.imageUrl}')"><span class="event-category">${ev.category}</span></div>
+                            <div class="event-content"><h3>${ev.name}</h3><p>${ev.startDate} | ${ev.venue}</p><div class="event-price">${formatINR(ev.price)}</div><div>Sold: ${sold} / ${ev.totalTickets} &nbsp;| Left: ${ev.availableTickets}</div></div>
+                        </div>`;
+                    }).join('')}
+                </div>
+            </div>
+        `;
+    }
+
+    // ========== BOOKING & TICKET FLOW ==========
+    function canBookTickets(eventId, qty) { const e = events.find(ev => ev.id === eventId); return e && e.availableTickets >= qty; }
+    function confirmBooking(eventId) {
+        const event = events.find(e => e.id === eventId);
+        const qty = parseInt(document.getElementById('bookingQty')?.value || 1);
+        if (!canBookTickets(eventId, qty)) { showToast('Not enough tickets', true); window.closeModal(); return; }
+        const booking = { id: Date.now(), eventId, userId: currentUser.id, quantity: qty, totalPrice: qty * event.price, ticketNumber: 'TKT-'+Date.now().toString(36), bookingDate: new Date().toISOString() };
+        bookings.push(booking);
+        event.availableTickets -= qty;
+        saveBookings(); saveEvents();
+        window.closeModal();
+        showToast(`✅ Booked! ${formatINR(booking.totalPrice)}`);
+        window.navigateTo('my-bookings');
+    }
+    function showBookingModal(eventId) {
+        if (!currentUser) return openLoginModal();
+        const ev = events.find(e => e.id === eventId);
+        const modal = document.createElement('div'); modal.className = 'modal active';
+        modal.innerHTML = `<div class="modal-content"><div class="modal-header"><h3>🎫 Book Tickets</h3><span class="close-modal" onclick="window.closeModal()">&times;</span></div><div class="modal-body"><h4>${ev.name}</h4><p>${formatINR(ev.price)}/ticket | Available: ${ev.availableTickets}</p><div class="form-group"><label>Quantity</label><input type="number" id="bookingQty" min="1" max="${ev.availableTickets}" value="1"></div><button class="btn-submit" onclick="window.confirmBooking(${ev.id})">Confirm & Pay</button></div></div>`;
+        document.body.appendChild(modal);
+    }
+    function cancelBooking(bookingId, eventId, qty) {
+        if (!confirm('Cancel booking?')) return;
+        const idx = bookings.findIndex(b => b.id === bookingId);
+        if (idx !== -1) { bookings.splice(idx,1); const ev = events.find(e=>e.id===eventId); if(ev) ev.availableTickets += qty; saveBookings(); saveEvents(); showToast('Booking cancelled'); window.navigateTo('my-bookings'); }
+    }
+    function renderMyBookings() {
+        if (!currentUser) return navigateTo('home');
+        const my = bookings.filter(b => b.userId === currentUser.id);
+        document.getElementById('main-content').innerHTML = `<div class="container" style="padding:40px 20px;"><h1><i class="fas fa-ticket-alt"></i> My Tickets</h1>${my.length===0?'<div class="empty-state" style="background:white; border-radius:28px; padding:2rem;">No tickets booked. Explore events!</div>':my.map(b=>{const e=events.find(ev=>ev.id===b.eventId); return `<div class="ticket-card"><div style="display:flex; justify-content:space-between; flex-wrap:wrap;"><div><h3>${e?.name}</h3><p>📅 ${e?.startDate} | ${e?.venue}</p><p>🎟️ ${b.quantity} tickets | ${formatINR(b.totalPrice)}<br>ID: ${b.ticketNumber}</p></div><button class="btn-danger" onclick="window.cancelBooking(${b.id},${b.eventId},${b.quantity})">Cancel</button></div></div>`}).join('')}</div>`;
+    }
+    function renderEventsPage() {
+        document.getElementById('main-content').innerHTML = `<div class="events-section"><div class="container"><h2>All Events</h2><div class="events-grid">${events.map(e=>`<div class="event-card" onclick="window.navigateTo('event-details',{id:${e.id}})" style="cursor:pointer"><div class="event-image" style="background-image:url('${e.imageUrl}')"><span class="event-category">${e.category}</span></div><div class="event-content"><h3>${e.name}</h3><p>📅 ${e.startDate} | ${e.venue}</p><div class="event-price">${formatINR(e.price)}</div><button class="btn-book" onclick="event.stopPropagation();window.showBookingModal(${e.id})">Book Now</button></div></div>`).join('')}</div></div></div>`;
+    }
+    function renderHomePage() {
+        const featured = events.slice(0,3);
+        document.getElementById('main-content').innerHTML = `<div class="hero"><div class="container"><h1>Discover India's Best Events</h1><p>Concerts, workshops, conferences — find your tribe</p><button class="btn-primary" onclick="window.navigateTo('events')">Explore Now →</button></div></div><div class="events-section"><div class="container"><h2>🔥 Featured Experiences</h2><div class="events-grid">${featured.map(e=>`<div class="event-card" onclick="window.navigateTo('event-details',{id:${e.id}})" style="cursor:pointer"><div class="event-image" style="background-image:url('${e.imageUrl}')"><span class="event-category">${e.category}</span></div><div class="event-content"><h3>${e.name}</h3><div class="event-price">${formatINR(e.price)}</div><button class="btn-book" onclick="event.stopPropagation();window.showBookingModal(${e.id})">Book Now</button></div></div>`).join('')}</div></div></div>`;
+    }
+    function navigateTo(page) { 
+        if(page === 'organizer-dashboard') renderOrganizerDashboard();
+        else if(page === 'my-bookings') renderMyBookings();
+        else if(page === 'events') renderEventsPage();
+        else if(page === 'home') renderHomePage();
+        else renderHomePage();
+    }
+    function logout() { currentUser = null; saveCurrentUser(); renderNavbar(); showToast('Logged out'); navigateTo('home'); }
+    function closeModal() { document.querySelectorAll('.modal').forEach(m => m.remove()); }
+    function renderNavbar() {
+        document.getElementById('navbar').innerHTML = `<nav class="navbar"><div class="container"><div class="logo" onclick="window.navigateTo('home')"><i class="fas fa-calendar-alt"></i> EventHub India</div><div class="nav-links"><a onclick="window.navigateTo('home')"><i class="fas fa-home"></i> Home</a><a onclick="window.navigateTo('events')"><i class="fas fa-calendar-week"></i> Events</a>${currentUser ? (currentUser.role === 'ORGANIZER' ? '<a onclick="window.navigateTo(\'organizer-dashboard\')"><i class="fas fa-chart-line"></i> Dashboard</a>' : '') + `<a onclick="window.navigateTo('my-bookings')"><i class="fas fa-ticket-alt"></i> My Tickets</a><div class="user-info"><span><i class="fas fa-user-circle"></i> ${currentUser.firstName} (${currentUser.role === 'ORGANIZER' ? 'Organizer' : 'Attendee'})</span><button class="btn-nav" onclick="window.logout()">Logout</button></div>` : `<button class="btn-nav" onclick="window.openLoginModal()"><i class="fas fa-key"></i> Login</button><button class="btn-nav" onclick="window.openRegisterModal()"><i class="fas fa-user-plus"></i> Register</button>`}</div></div></nav>`;
+    }
+
+    // Expose globals
+    window.openLoginModal = openLoginModal; window.openRegisterModal = openRegisterModal; window.switchToLogin = switchToLogin; window.switchToRegister = switchToRegister;
+    window.navigateTo = navigateTo; window.showBookingModal = showBookingModal; window.confirmBooking = confirmBooking; window.cancelBooking = cancelBooking;
+    window.logout = logout; window.closeModal = closeModal; window.showCreateEventModal = showCreateEventModal;
+    initializeData(); renderNavbar(); renderHomePage();
+</script>
+</body>
+</html>
